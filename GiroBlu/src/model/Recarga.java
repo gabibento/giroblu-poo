@@ -16,7 +16,7 @@ public class Recarga implements Serializable {
     private double valor;
 
     public Recarga(LocalDate data, LocalTime hora, double valor) {
-        if(valor <= 0) {
+        if (Double.isNaN(valor) || Double.isInfinite(valor) || valor <= 0) {
             throw new GiroBluException("Valor deve ser positivo");
         }
 

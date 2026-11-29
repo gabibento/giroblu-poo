@@ -25,12 +25,16 @@ public class CarteiraCreditos implements Serializable {
         if (recarga == null) {
             throw new GiroBluException("Recarga deve ser informada");
         }
-        saldo += recarga.getValor();
+        saldo = arredondar(saldo + recarga.getValor());
         recargas.add(recarga);
     }
 
     protected void debitar(Viagem viagem) {
-        saldo -= viagem.getValor();
+        saldo = arredondar(saldo - viagem.getValor());
+    }
+
+    private static double arredondar(double valor) {
+        return Math.round(valor * 100.0) / 100.0;
     }
 
     public List<LancamentoExtrato> gerarExtrato(List<Viagem> viagens) {
