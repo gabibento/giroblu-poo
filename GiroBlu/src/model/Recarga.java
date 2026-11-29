@@ -7,6 +7,7 @@ import model.exceptions.GiroBluException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/** Recarga da carteira, com data, hora e valor. O valor precisa ser positivo. */
 public class Recarga implements Serializable {
 
     private static final long serialVersionUID = 1L;

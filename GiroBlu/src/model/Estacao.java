@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Estação com um número fixo de vagas. Veículos parados ou em manutenção ocupam vaga. */
 public class Estacao implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -30,6 +31,7 @@ public class Estacao implements Serializable {
         this.veiculos = new ArrayList<>();
     }
 
+    /** Estaciona o veículo. Lança GiroBluException se não houver vaga. */
     protected void adicionarVeiculo(Veiculo veiculo) {
 
         if (veiculos.size() >= capacidade) {
@@ -44,6 +46,7 @@ public class Estacao implements Serializable {
         veiculo.setEstacao(this);
     }
 
+    /** Tira o veículo da estação quando ele sai para uma viagem. */
     protected void removerVeiculo(Veiculo veiculo) {
 
         if (!veiculos.contains(veiculo)){
@@ -58,6 +61,7 @@ public class Estacao implements Serializable {
         return capacidade - veiculos.size();
     }
 
+    /** @return os veículos com status DISPONIVEL, mesmo os elétricos com pouca bateria. */
     public List<Veiculo> listarVeiculosDisponiveis() {
         List<Veiculo> disponiveis = new ArrayList<>();
 

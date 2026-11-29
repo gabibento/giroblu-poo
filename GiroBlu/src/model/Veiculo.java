@@ -5,6 +5,7 @@ import java.io.Serializable;
 import model.exceptions.GiroBluException;
 import model.exceptions.VeiculoIndisponivelException;
 
+/** Veículo da frota. Cada tipo concreto define suas tarifas e sua regra de liberação. */
 public abstract class Veiculo implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -40,6 +41,7 @@ public abstract class Veiculo implements Serializable {
         }
     }
 
+    /** Coloca o veículo em uso. Lança VeiculoIndisponivelException se ele não puder ser liberado. */
     protected void liberar() {
         if (!podeSerLiberado()) {
             throw new VeiculoIndisponivelException();
@@ -48,6 +50,7 @@ public abstract class Veiculo implements Serializable {
         this.status = StatusVeiculo.EM_USO;
     }
 
+    /** Volta o veículo para DISPONIVEL ao fim da viagem. */
     protected void finalizarUso(int duracaoMinutos) {
 
         if (status != StatusVeiculo.EM_USO) {
@@ -61,6 +64,7 @@ public abstract class Veiculo implements Serializable {
         this.status = StatusVeiculo.DISPONIVEL;
     }
 
+    /** Envia para manutenção. Não vale para veículo em uso. */
     public void enviarParaManutencao() {
 
         if (status == StatusVeiculo.EM_USO) {
@@ -74,6 +78,7 @@ public abstract class Veiculo implements Serializable {
         status = StatusVeiculo.EM_MANUTENCAO;
     }
 
+    /** Volta o veículo da manutenção para DISPONIVEL. */
     public void devolverManutencao() {
 
         if (status != StatusVeiculo.EM_MANUTENCAO) {
@@ -82,13 +87,16 @@ public abstract class Veiculo implements Serializable {
         status = StatusVeiculo.DISPONIVEL;
     }
 
+    /** @return true se o veículo pode começar uma viagem. */
     public abstract boolean podeSerLiberado();
 
 
+    /** Veículo sem bateria lança GiroBluException, os elétricos sobrescrevem este método. */
     public void recarregarBateria() {
         throw new GiroBluException("Este veículo não possui bateria");
     }
 
+    /** @return código, tipo e modelo, os elétricos acrescentam a bateria. */
     public String descricao() {
         return "Código: " + getCodigo() + " | Tipo: " + getTipo() + " | Modelo: " + getModelo();
     }
@@ -117,12 +125,14 @@ public abstract class Veiculo implements Serializable {
         return status;
     }
 
+    /** @return o nome do tipo, usado na tela e no faturamento. */
     public abstract String getTipo();
 
     public abstract double getTaxaDesbloqueio();
 
     public abstract double getTaxaMinuto();
 
+    /** @return o desconto do plano Universitário para este tipo (0.5 = 50%). */
     public abstract double getDescontoUniversitario();
 
 

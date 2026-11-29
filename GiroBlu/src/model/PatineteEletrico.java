@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * Patinete elétrico: desbloqueio de R$ 3,00, R$ 0,40 por minuto e 2% de bateria por minuto.
+ * É cobrado pelo preço cheio no plano Universitário.
+ */
 public class PatineteEletrico extends VeiculoEletrico {
 
     private static final long serialVersionUID = 1L;

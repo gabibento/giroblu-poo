@@ -1,5 +1,6 @@
 package model;
 
+/** Bicicleta elétrica: desbloqueio de R$ 2,00, R$ 0,30 por minuto e 1% de bateria por minuto. */
 public class BicicletaEletrica extends VeiculoEletrico {
 
     private static final long serialVersionUID = 1L;

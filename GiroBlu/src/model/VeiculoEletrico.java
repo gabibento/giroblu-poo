@@ -2,6 +2,7 @@ package model;
 
 import model.exceptions.GiroBluException;
 
+/** Veículo elétrico, só é liberado com 20% ou mais e gasta bateria a cada minuto de uso. */
 public abstract class VeiculoEletrico extends Veiculo {
 
     private static final long serialVersionUID = 1L;
@@ -18,6 +19,7 @@ public abstract class VeiculoEletrico extends Veiculo {
         return getStatus().equals(StatusVeiculo.DISPONIVEL) && bateria >= 20;
     }
 
+    /** Além de devolver o veículo, desconta a bateria gasta (nunca abaixo de 0%). */
     @Override
     protected void finalizarUso(int duracaoMinutos) {
         super.finalizarUso(duracaoMinutos);
@@ -31,6 +33,7 @@ public abstract class VeiculoEletrico extends Veiculo {
         }
     }
 
+    /** Volta a bateria a 100%. Lança GiroBluException se o veículo estiver em uso. */
     @Override
     public void recarregarBateria() {
 
@@ -49,6 +52,7 @@ public abstract class VeiculoEletrico extends Veiculo {
         return bateria;
     }
 
+    /** @return quanto da bateria (em %) o veículo gasta por minuto. */
     protected abstract int getConsumoPorMinuto();
 
 }

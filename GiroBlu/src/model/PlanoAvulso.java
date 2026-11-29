@@ -1,5 +1,6 @@
 package model;
 
+/** Plano Avulso: paga o desbloqueio e todos os minutos, pelo preço cheio. */
 public class PlanoAvulso implements Plano {
 
     private static final long serialVersionUID = 1L;

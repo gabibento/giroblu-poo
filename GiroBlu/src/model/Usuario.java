@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/** Usuário do sistema, com plano, carteira e no máximo uma viagem em andamento. */
 public class Usuario implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -41,6 +42,9 @@ public class Usuario implements Serializable {
     }
 
 
+    /**
+     * Inicia uma viagem. Exige saldo de pelo menos R$ 5,00, nenhuma viagem em andamento e o veículo disponível na estação informada.
+     */
     public void iniciarViagem(Veiculo veiculo, Estacao estacao, LocalDate data, LocalTime hora) {
 
         if (viagemAndamento != null) {
@@ -74,6 +78,7 @@ public class Usuario implements Serializable {
     }
 
 
+    /** @return a viagem encerrada, que passa para o histórico do usuário. */
     public Viagem encerrarViagem(Estacao estacao, LocalDate data, LocalTime hora) {
 
         if (viagemAndamento == null) {
@@ -92,6 +97,7 @@ public class Usuario implements Serializable {
         return viagemRetorno;
     }
 
+    /** @return o extrato da carteira com as viagens concluídas. */
     public List<LancamentoExtrato> gerarExtrato() {
         return carteiraCreditos.gerarExtrato(viagensConcluidas);
     }

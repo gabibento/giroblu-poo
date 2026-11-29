@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/** Resultado da consulta de faturamento com viagens e valor por tipo de veículo no período. */
 public class Faturamento {
 
     private final LocalDate inicio;
@@ -29,6 +30,7 @@ public class Faturamento {
         this.fim = fim;
     }
 
+    /** Soma a viagem no tipo do veículo e no total geral. */
     void registrarViagem(Viagem viagem) {
 
         if (viagem == null || viagem.getDataFim() == null) {

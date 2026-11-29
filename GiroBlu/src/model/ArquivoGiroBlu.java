@@ -2,6 +2,12 @@ package model;
 
 import java.io.*;
 
+/**
+ * CAMADA DE NEGÓCIO (persistência)
+ *
+ * Grava e lê o sistema inteiro num arquivo binário (serialização).
+ * Os erros são lançados para a tela tratar.
+ */
 public class ArquivoGiroBlu {
 
     public static final String CAMINHO_PADRAO = "dados/giroblu.dat";
@@ -16,6 +22,7 @@ public class ArquivoGiroBlu {
         this.arquivo = new File(caminho);
     }
 
+    /** Grava o sistema no arquivo, criando a pasta se ela não existir. */
     public void gravar(SistemaGiroBlu giroBlu) throws IOException {
 
         File pasta = arquivo.getParentFile();
@@ -30,6 +37,7 @@ public class ArquivoGiroBlu {
         }
     }
 
+    /** @return o sistema gravado, ou um sistema vazio se o arquivo ainda não existir. */
     public SistemaGiroBlu ler() throws IOException, ClassNotFoundException {
         if (!arquivo.exists()) {
             return new SistemaGiroBlu();

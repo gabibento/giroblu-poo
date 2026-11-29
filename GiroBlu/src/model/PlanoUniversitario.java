@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * Plano Universitário: 50% de desconto, exceto no patinete.
+ * O desconto vem do próprio veículo
+ */
 public class PlanoUniversitario implements Plano {
 
     private static final long serialVersionUID = 1L;

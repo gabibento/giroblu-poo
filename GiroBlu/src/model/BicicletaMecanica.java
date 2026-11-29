@@ -1,5 +1,6 @@
 package model;
 
+/** Bicicleta mecânica: desbloqueio de R$ 1,00 e R$ 0,15 por minuto. Não tem bateria. */
 public class BicicletaMecanica extends Veiculo {
 
     private static final long serialVersionUID = 1L;

@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+/** Viagem de um usuário com um veículo, da estação de origem até a de destino. */
 public class Viagem implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -43,6 +44,10 @@ public class Viagem implements Serializable {
         this.horaInicio = hora;
     }
 
+    /**
+     * Encerra a viagem: calcula duração e valor pelo plano do usuário,
+     * devolve o veículo à estação de destino e debita a carteira.
+     */
     protected void encerrarViagem(Estacao estacao, LocalDate data, LocalTime hora) {
 
         if (dataFim != null) {

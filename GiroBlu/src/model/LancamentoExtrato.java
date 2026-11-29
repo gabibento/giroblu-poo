@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDateTime;
 
+/** Lançamento do extrato: recarga (crédito) ou viagem (débito). */
 public class LancamentoExtrato {
     private LocalDateTime dataHora;
     private String descricao;
@@ -14,6 +15,7 @@ public class LancamentoExtrato {
         this.valor = valor;
     }
 
+    /** @return true para recarga; false para viagem. */
     public boolean isCredito() {
         return valor > 0;
     }
